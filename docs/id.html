@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockFlow ERP — Dokumentasi</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+      --amber: #fbbf24;
+      --purple: #a78bfa;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    aside {
+      width: 260px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand span {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .lang-switch a {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .lang-switch a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    nav a {
+      display: block;
+      padding: 8px 12px;
+      margin-bottom: 4px;
+      border-radius: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav a:hover, nav a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    main {
+      flex: 1;
+      max-width: 920px;
+      padding: 40px 48px 80px;
+      margin: 0 auto;
+    }
+    section {
+      margin-bottom: 52px;
+      scroll-margin-top: 24px;
+    }
+    h1 {
+      font-size: 2.1rem;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 1.45rem;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 1.05rem;
+      margin: 22px 0 8px;
+      color: var(--accent);
+    }
+    p { color: #cbd5e1; margin: 0 0 14px; }
+    ul, ol { color: #cbd5e1; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h4 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      background: var(--surface);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      font-weight: 600;
+    }
+    td { color: #cbd5e1; }
+    tr:last-child td { border-bottom: none; }
+
+    pre {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: rgba(148, 163, 184, 0.14);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.86em;
+      color: #e2e8f0;
+    }
+    pre code {
+      background: none;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-blue { background: var(--accent-soft); color: var(--accent); }
+    .badge-green { background: rgba(52, 211, 153, 0.15); color: var(--green); }
+    .badge-amber { background: rgba(251, 191, 36, 0.15); color: var(--amber); }
+    .badge-purple { background: rgba(167, 139, 250, 0.15); color: var(--purple); }
+
+    @media (max-width: 820px) {
+      body { flex-direction: column; }
+      aside {
+        width: 100%;
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      main { padding: 28px 20px 60px; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">StockFlow ERP <span>Docs</span></div>
+    <div class="subtitle">Manajemen Inventaris, Pengadaan &amp; Pesanan</div>
+    <div class="lang-switch">
+      <a href="index.html">EN</a>
+      <a href="id.html" class="active">ID</a>
+    </div>
+    <nav>
+      <a href="#overview">1. Ringkasan</a>
+      <a href="#tech-stack">2. Teknologi</a>
+      <a href="#structure">3. Struktur Proyek</a>
+      <a href="#schema">4. Skema Database</a>
+      <a href="#api">5. Endpoint API</a>
+      <a href="#workflows">6. Alur Kerja Utama</a>
+      <a href="#getting-started">7. Cara Menjalankan</a>
+      <a href="#demo-accounts">8. Akun Demo</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section id="overview">
+      <h1>Dokumentasi StockFlow ERP</h1>
+      <p>
+        <strong>StockFlow ERP</strong> adalah aplikasi Mini-ERP full-stack untuk manajemen <strong>Inventaris, Pengadaan (Procurement) &amp; Pesanan</strong>
+        yang dibangun menggunakan <strong>Next.js App Router</strong>, <strong>TypeScript</strong>, <strong>Tailwind CSS</strong>,
+        <strong>PostgreSQL</strong>, dan <strong>Drizzle ORM</strong>.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h4>Buku Besar Stok (Ledger)</h4>
+          <p>Setiap penerimaan PO, pemenuhan pesanan, dan penyesuaian manual tercatat di <code>stock_movements</code>.</p>
+        </div>
+        <div class="card">
+          <h4>Alur Persetujuan PO</h4>
+          <p>Siklus Purchase Order berbasis peran dari <code>DRAFT</code> hingga <code>APPROVED</code> dan <code>RECEIVED</code>.</p>
+        </div>
+        <div class="card">
+          <h4>Pemenuhan Pesanan Atomik</h4>
+          <p>Memvalidasi ketersediaan stok sebelum memproses pesanan pelanggan agar tidak terjadi overselling.</p>
+        </div>
+        <div class="card">
+          <h4>Audit Log Kepatuhan</h4>
+          <p>Mencatat persetujuan, penyesuaian stok, dan perubahan tim di <code>audit_logs</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech-stack">
+      <h2>2. Teknologi yang Digunakan</h2>
+      <table>
+        <thead>
+          <tr><th>Lapisan</th><th>Teknologi</th><th>Kegunaan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Framework</td><td>Next.js 15 (App Router)</td><td>UI React full-stack &amp; API Route Handlers</td></tr>
+          <tr><td>Bahasa</td><td>TypeScript</td><td>Keamanan tipe data end-to-end</td></tr>
+          <tr><td>Styling</td><td>Tailwind CSS v4</td><td>Desain antarmuka berbasis utilitas</td></tr>
+          <tr><td>Database</td><td>PostgreSQL</td><td>Penyimpanan data relasional</td></tr>
+          <tr><td>ORM &amp; Migrasi</td><td>Drizzle ORM &amp; Drizzle Kit</td><td>Query type-safe, skema, dan migrasi</td></tr>
+          <tr><td>Grafik</td><td>Recharts</td><td>Visualisasi analitik dasbor eksekutif</td></tr>
+          <tr><td>Autentikasi</td><td><code>jose</code> (JWT) + <code>bcryptjs</code></td><td>Sesi berbasis cookie (<code>stockflow_session</code>)</td></tr>
+          <tr><td>Validasi</td><td>Zod</td><td>Validasi request &amp; payload</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="structure">
+      <h2>3. Struktur Proyek</h2>
+      <pre><code>src/
+├── app/
+│   ├── (auth)/                  # Halaman login &amp; registrasi publik
+│   ├── (dashboard)/             # Halaman terproteksi: dashboard, inventory, suppliers,
+│   │                            # purchase-orders, sales-orders, audit-logs, team
+│   └── api/                     # Endpoint REST (auth, inventory, suppliers,
+│                                # purchase-orders, sales-orders, export, audit-logs, team)
+├── components/                  # dashboard-shell.tsx &amp; dashboard-charts.tsx
+├── db/                          # index.ts, schema.ts, seed.ts
+└── lib/                         # auth.ts (JWT + RBAC), utils.ts, services/orders.ts</code></pre>
+    </section>
+
+    <section id="schema">
+      <h2>4. Skema Database</h2>
+      <p>Didefinisikan di <code>src/db/schema.ts</code> menggunakan Drizzle ORM:</p>
+      <table>
+        <thead>
+          <tr><th>Tabel</th><th>Kegunaan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>organizations</code></td><td>Organisasi multi-tenant dengan <code>plan</code> (<code>FREE</code>, <code>PRO</code>, <code>ENTERPRISE</code>)</td></tr>
+          <tr><td><code>users</code></td><td>Anggota organisasi dengan <code>role</code> (<code>ADMIN</code>, <code>MANAGER</code>, <code>STAFF</code>)</td></tr>
+          <tr><td><code>categories</code></td><td>Kategori produk per organisasi</td></tr>
+          <tr><td><code>products</code></td><td>SKU, <code>stock_qty</code>, <code>reorder_point</code>, <code>unit_cost</code>, <code>unit_price</code></td></tr>
+          <tr><td><code>suppliers</code></td><td>Kontak pemasok, email, telepon, alamat, dan <code>lead_time_days</code></td></tr>
+          <tr><td><code>purchase_orders</code></td><td>Header PO dengan status (<code>DRAFT</code>, <code>PENDING_APPROVAL</code>, <code>APPROVED</code>, <code>RECEIVED</code>, <code>CANCELLED</code>)</td></tr>
+          <tr><td><code>purchase_order_items</code></td><td>Item baris yang menghubungkan <code>purchase_orders</code> dan <code>products</code></td></tr>
+          <tr><td><code>sales_orders</code></td><td>Pesanan pelanggan dengan status (<code>PENDING</code>, <code>FULFILLED</code>, <code>CANCELLED</code>)</td></tr>
+          <tr><td><code>sales_order_items</code></td><td>Item baris yang menghubungkan <code>sales_orders</code> dan <code>products</code></td></tr>
+          <tr><td><code>stock_movements</code></td><td>Buku besar permanen (<code>IN_PO</code>, <code>OUT_SALE</code>, <code>ADJUSTMENT</code>)</td></tr>
+          <tr><td><code>audit_logs</code></td><td>Jejak kepatuhan yang menyimpan aktor, aksi, entitas, dan detail JSON</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="api">
+      <h2>5. Referensi Endpoint API</h2>
+      <table>
+        <thead>
+          <tr><th>Grup</th><th>Endpoint</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Autentikasi</td><td><code>/api/auth/login</code>, <code>/api/auth/register</code>, <code>/api/auth/logout</code>, <code>/api/auth/me</code>, <code>/api/auth/demo-switch</code></td></tr>
+          <tr><td>Inventaris &amp; Kategori</td><td><code>/api/inventory</code>, <code>/api/inventory/[id]</code>, <code>/api/inventory/[id]/adjust</code>, <code>/api/categories</code></td></tr>
+          <tr><td>Pemasok</td><td><code>/api/suppliers</code>, <code>/api/suppliers/[id]</code></td></tr>
+          <tr><td>Purchase Orders</td><td><code>/api/purchase-orders</code>, <code>/api/purchase-orders/[id]</code></td></tr>
+          <tr><td>Sales Orders</td><td><code>/api/sales-orders</code>, <code>/api/sales-orders/[id]</code></td></tr>
+          <tr><td>Ekspor CSV</td><td><code>/api/export/inventory</code>, <code>/api/export/purchase-orders</code>, <code>/api/export/sales-orders</code></td></tr>
+          <tr><td>Tata Kelola</td><td><code>/api/audit-logs</code>, <code>/api/team</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="workflows">
+      <h2>6. Alur Kerja Utama</h2>
+
+      <h3>Multi-Tenancy (Organisasi)</h3>
+      <p>
+        Semua tabel utama terhubung ke <code>organization_id</code>. Setiap organisasi memiliki tingkat paket
+        <span class="badge badge-blue">FREE</span>, <span class="badge badge-purple">PRO</span>, atau
+        <span class="badge badge-green">ENTERPRISE</span>.
+      </p>
+
+      <h3>Kontrol Akses Berbasis Peran (RBAC)</h3>
+      <table>
+        <thead>
+          <tr><th>Peran</th><th>Label</th><th>Hak Akses Utama</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>ADMIN</code></td>
+            <td>Administrator</td>
+            <td>Akses penuh, termasuk mengelola anggota tim dan peran (<code>users:manage</code>).</td>
+          </tr>
+          <tr>
+            <td><code>MANAGER</code></td>
+            <td>Procurement Manager</td>
+            <td>Kelola inventaris &amp; pemasok, buat/setujui/terima PO, kelola pesanan penjualan, lihat audit log.</td>
+          </tr>
+          <tr>
+            <td><code>STAFF</code></td>
+            <td>Warehouse Staff</td>
+            <td>Lihat inventaris/pemasok, sesuaikan stok, buat/terima PO, buat/penuhi pesanan penjualan.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Siklus Purchase Order (PO)</h3>
+      <p>
+        <span class="badge badge-amber">DRAFT</span> &rarr;
+        <span class="badge badge-blue">PENDING_APPROVAL</span> &rarr;
+        <span class="badge badge-purple">APPROVED</span> &rarr;
+        <span class="badge badge-green">RECEIVED</span> (atau <code>CANCELLED</code>)
+      </p>
+
+      <h3>Siklus Sales Order</h3>
+      <p>
+        <span class="badge badge-amber">PENDING</span> &rarr;
+        <span class="badge badge-green">FULFILLED</span> (mengurangi stok &amp; mencatat pergerakan <code>OUT_SALE</code>) atau <code>CANCELLED</code>
+      </p>
+    </section>
+
+    <section id="getting-started">
+      <h2>5. Cara Menjalankan Secara Lokal</h2>
+      <ol>
+        <li>Pasang dependensi: <code>npm install</code></li>
+        <li>Salin <code>.env.example</code> menjadi <code>.env</code>, lalu isi <code>DATABASE_URL</code> dan <code>JWT_SECRET</code>.</li>
+        <li>Dorong skema ke database: <code>npm run db:push</code></li>
+        <li>Isi data demo: <code>npm run db:seed</code></li>
+        <li>Jalankan server pengembangan: <code>npm run dev</code> (buka <code>http://localhost:3000</code>)</li>
+      </ol>
+    </section>
+
+    <section id="demo-accounts">
+      <h2>6. Akun Demo</h2>
+      <p>Gunakan <strong>1-Click Demo Role Switcher</strong> di halaman login atau masuk dengan akun berikut:</p>
+      <table>
+        <thead>
+          <tr><th>Peran</th><th>Email</th><th>Kata Sandi</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Admin</td><td><code>admin@stockflow.dev</code></td><td><code>password123</code></td></tr>
+          <tr><td>Procurement Manager</td><td><code>manager@stockflow.dev</code></td><td><code>password123</code></td></tr>
+          <tr><td>Warehouse Staff</td><td><code>staff@stockflow.dev</code></td><td><code>password123</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
